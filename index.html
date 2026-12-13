@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucely | Novela</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101426;color:#f5eddf;
+ font-family:Georgia,serif;
+}
+header{
+ min-height:330px;padding:45px 20px;
+ text-align:center;display:flex;
+ flex-direction:column;justify-content:center;
+ background:radial-gradient(circle at top,#496baf,#182343 55%,#101426);
+}
+header .star{font-size:45px}
+header h1{font-size:48px;letter-spacing:7px;margin:15px 0}
+header p{color:#d4e0ff}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:#5279c7;color:white;font-size:15px;
+ margin:5px;cursor:pointer;
+}
+main{max-width:680px;margin:auto;padding:20px}
+h2{color:#a9c8ff}
+#chapterList button{
+ display:block;width:100%;text-align:left;
+ background:#263653;margin:8px 0;
+}
+#reader{
+ background:#202942;border-radius:17px;
+ padding:25px;line-height:2;
+ min-height:350px;white-space:normal;
+}
+#reader p{font-size:17px}
+.controls{
+ display:flex;justify-content:space-between;
+ gap:10px;margin-top:15px;
+}
+.controls button{flex:1}
+#progress{text-align:center;color:#b9c9ec}
+footer{text-align:center;color:#aab5ca;padding:30px}
+button:disabled{opacity:.3}
+</style>
+</head>
+<body>
+
+<header>
+<div class="star">✦ 🌙 ✦</div>
+<h1>LUCELY</h1>
+<p>LA CHICA QUE ESCUCHABA LAS ESTRELLAS</p>
+<p>Una historia de misterio, amor y fantasía</p>
+<button onclick="openChapter(current);document.getElementById('reader').scrollIntoView()">COMENZAR A LEER</button>
+</header>
+
+<main>
+<h2>📖 Contenido</h2>
+<div id="chapterList"></div>
+
+<section id="reader">
+<h2>Bienvenido a Lucely</h2>
+<p>Una aventura está a punto de comenzar...</p>
+</section>
+
+<div class="controls">
+<button id="prev" onclick="changeChapter(-1)">← Anterior</button>
+<button id="next" onclick="changeChapter(1)">Siguiente →</button>
+</div>
+<p id="progress"></p>
+</main>
+
+<footer>Una historia escrita con imaginación ❤️</footer>
+
+<script>
+const chapters = [
+{
+title:"La chica diferente",
+text:`Lucely tenía 17 años y vivía en un pequeño pueblo rodeado de árboles y montañas. Era una chica tranquila, curiosa y soñadora.
+
+Desde pequeña sentía que era diferente. Cada noche miraba las estrellas y escuchaba pequeños susurros que nadie más podía oír.
+
+Una noche, una estrella comenzó a brillar intensamente.
+
+—Lucely... —susurró una voz.
+
+Ella miró alrededor.
+
+—¿Quién está ahí?
+
+—Por fin te encontramos.
+
+Una luz azul apareció sobre su mano. Era una marca que nunca había visto.
+
+De repente, alguien golpeó la puerta.
+
+—¡Lucely, no abras! —gritó una voz desde el pasillo.
+
+Pero otra voz, idéntica a la de su madre, la llamó desde afuera.
+
+Lucely comprendió que algo terrible estaba sucediendo.`
+},
+{
+title:"El secreto de su madre",
+text:`Lucely retrocedió asustada. Su madre entró en la habitación y cerró la puerta.
+
+—Tenemos que hablar, hija.
+
+—¿Qué está pasando?
+
+Su madre observó la marca azul de su mano.
+
+—La noche en que naciste, una estrella desapareció del cielo. Desde entonces, alguien te está buscando.
+
+—¿Por qué?
+
+Su madre sacó una fotografía antigua. En ella aparecía un hombre de ojos azules.
+
+—Él sabe quién eres.
+
+—¿Quién es?
+
+Su madre bajó la mirada.
+
+—Alguien de nuestro pasado que nunca debió encontrarte.
+
+Lucely sintió que su vida estaba cambiando para siempre.`
+},
+{
+title:"La estrella desaparecida",
+text:`Al día siguiente, Lucely encontró una pequeña caja escondida debajo de la cama de su madre.
+
+Dentro había un colgante con forma de estrella y una carta.
+
+"Cuando la elegida despierte, el cielo volverá a abrirse".
+
+Al tocar el colgante, Lucely tuvo una visión. Vio un castillo oscuro y una estrella encerrada en una esfera de cristal.
+
+Una voz le dijo:
+
+—Encuentra la estrella antes de que sea demasiado tarde.
+
+La visión desapareció.
+
+Esa tarde encontró una nota debajo de su puerta:
+
+"Ven al bosque cuando caiga la noche. Allí conocerás la verdad".
+
+Lucely decidió acudir.`
+},
+{
+title:"El chico de los ojos azules",
+text:`En el bosque, Lucely encontró a un chico de cabello oscuro y ojos azules.
+
+—No deberías estar aquí —dijo él.
+
+—¿Quién eres?
+
+—Adrián.
+
+Él conocía su nombre y también la marca de su mano.
+
+—Sé lo que te está sucediendo.
+
+Lucely cruzó los brazos.
+
+—Entonces explícame.
+
+Adrián le contó que su familia había protegido la estrella desaparecida durante generaciones.
+
+—Tú eres la última guardiana.
+
+Antes de que Lucely pudiera responder, una sombra apareció entre los árboles.
+
+Adrián tomó su mano.
+
+—¡Corre!`
+},
+{
+title:"Una advertencia",
+text:`Adrián llevó a Lucely hasta una cabaña escondida.
+
+—Aquí estaremos a salvo por un momento.
+
+—¡Quiero respuestas! —exclamó ella.
+
+Adrián le explicó que un hombre llamado Damián buscaba controlar el poder de las estrellas.
+
+—Si consigue la estrella, todo nuestro mundo estará en peligro.
+
+Lucely miró su mano.
+
+—¿Y qué puedo hacer yo?
+
+—Aprender a controlar tu poder.
+
+De repente, una voz apareció en su cabeza:
+
+"Desconfía de quien camina a tu lado".
+
+Lucely miró a Adrián. Él parecía no haber escuchado nada.`
+},
+{
+title:"El bosque prohibido",
+text:`Al amanecer, Adrián llevó a Lucely a una zona del bosque donde nadie se atrevía a entrar.
+
+Los árboles eran enormes y el aire parecía brillar.
+
+Encontraron una piedra con el mismo símbolo de la mano de Lucely.
+
+Al tocarla, apareció una escalera bajo tierra.
+
+Descendieron hasta una habitación llena de libros antiguos.
+
+En el centro había un libro con el nombre de Lucely escrito en la portada.
+
+Al abrirlo encontraron una frase:
+
+"La última guardiana deberá elegir entre salvar el cielo o salvar a quien ama".
+
+Lucely sintió un escalofrío.
+
+No sabía qué significaba, pero tenía miedo de descubrirlo.`
+},
+{
+title:"La verdad oculta",
+text:`Lucely comenzó a leer el libro.
+
+Descubrió que hacía muchos años existían siete estrellas encargadas de mantener el equilibrio del mundo.
+
+Un hombre llamado Damián había robado una de ellas para conseguir un poder infinito.
+
+Pero lo más sorprendente era que su madre había sido una guardiana.
+
+—¿Por qué nunca me lo contó? —preguntó Lucely.
+
+Adrián no respondió.
+
+Una página comenzó a brillar y apareció una imagen de su madre.
+
+"Perdóname, hija. Todo lo hice para protegerte".
+
+Lucely cerró el libro.
+
+Ahora comprendía que su familia guardaba secretos mucho más grandes de lo que imaginaba.`
+},
+{
+title:"Un sentimiento inesperado",
+text:`Con el paso de los días, Lucely y Adrián comenzaron a confiar el uno en el otro.
+
+Él le enseñó a controlar la luz azul de su mano.
+
+Una tarde descansaron junto a un río.
+
+—¿Siempre eres tan desconfiada? —preguntó Adrián.
+
+—Solamente cuando alguien aparece de repente y me cuenta que tengo poderes.
+
+Ambos comenzaron a reír.
+
+Por primera vez, Lucely se sintió feliz desde que comenzó aquella aventura.
+
+Pero cuando sus manos se tocaron, tuvo una visión.
+
+Vio a Adrián frente a Damián.
+
+Y escuchó una frase:
+
+"Cuando llegue el momento, tendrás que entregarla".
+
+Lucely se apartó rápidamente.`
+},
+{
+title:"La traición",
+text:`Una noche, Lucely despertó y descubrió que Adrián había desaparecido.
+
+Salió a buscarlo y llegó hasta unas ruinas.
+
+Allí lo encontró hablando con Damián.
+
+—Te prometí que encontraría a la chica —dijo Adrián.
+
+Lucely sintió que el corazón se le rompía.
+
+—¡Adrián!
+
+Él se giró sorprendido.
+
+—¡Lucely, espera! No es lo que parece.
+
+—Confié en ti.
+
+Damián levantó una mano y una energía oscura cubrió las ruinas.
+
+Lucely comprendió que su aventura acababa de volverse mucho más peligrosa.`
+},
+{
+title:"El poder de Lucely",
+text:`Damián intentó capturarla.
+
+Lucely levantó las manos, pero no sabía cómo defenderse.
+
+Entonces recordó las palabras de su madre: el verdadero poder nace de aquello que queremos proteger.
+
+La marca azul se extendió por su brazo.
+
+Una enorme luz iluminó las ruinas.
+
+Damián retrocedió.
+
+—¡Imposible!
+
+Lucely creó una barrera que protegió a Adrián.
+
+La energía la dejó agotada y cayó de rodillas.
+
+Antes de perder el conocimiento, escuchó a Adrián:
+
+—Perdóname. Todo lo hice para protegerte.`
+},
+{
+title:"La noche eterna",
+text:`Lucely despertó en su casa.
+
+El cielo estaba completamente oscuro, aunque era mediodía.
+
+Su madre estaba sentada junto a ella.
+
+—Damián está abriendo el portal de las estrellas.
+
+—Tenemos que detenerlo.
+
+Su madre la abrazó.
+
+—Para cerrar el portal necesitarás utilizar la estrella que llevas dentro.
+
+Lucely comprendió que podría perder su poder para siempre.
+
+—No tengo miedo.
+
+Pero en el fondo sabía que aquella sería la prueba más difícil de su vida.`
+},
+{
+title:"El último secreto",
+text:`Adrián regresó para pedirle perdón.
+
+Lucely no quería escucharlo, pero decidió darle una oportunidad.
+
+—Mi padre trabaja para Damián —confesó él—. Me obligó a acercarme a ti.
+
+—¿Entonces todo fue mentira?
+
+—No. Lo que siento por ti es verdadero.
+
+Adrián sacó una fotografía antigua.
+
+En ella aparecía Lucely cuando era pequeña, junto a su madre y un hombre de ojos azules.
+
+Lucely reconoció inmediatamente a Damián.
+
+Su madre finalmente confesó la verdad:
+
+Damián era el padre biológico de Lucely.
+
+La joven no podía creerlo.`
+},
+{
+title:"La batalla de las estrellas",
+text:`Lucely y Adrián llegaron al castillo de Damián.
+
+El cielo estaba cubierto de nubes negras.
+
+Damián los esperaba en un enorme salón.
+
+—Hija, juntos podríamos gobernar todo lo que existe.
+
+—No quiero tu poder —respondió Lucely—. Quiero que dejes de destruir vidas.
+
+Damián levantó los brazos y una tormenta de oscuridad cubrió el castillo.
+
+Adrián luchó a su lado.
+
+Lucely reunió toda la energía de las estrellas.
+
+La batalla por el destino del mundo había comenzado.`
+},
+{
+title:"El sacrificio",
+text:`La batalla parecía interminable.
+
+Lucely utilizó toda su energía para proteger a Adrián.
+
+Entonces su madre apareció.
+
+—Hija, escucha. No tienes que repetir mis errores.
+
+—¡No voy a perderte!
+
+Su madre sonrió y tocó su frente.
+
+—Nunca estarás sola mientras recuerdes quién eres.
+
+La mujer utilizó su propia energía para debilitar el portal.
+
+Lucely gritó al verla desaparecer entre la luz.
+
+En ese momento comprendió que su fuerza no estaba en destruir, sino en proteger a quienes amaba.`
+},
+{
+title:"Un nuevo comienzo",
+text:`Cuando todo terminó, el cielo volvió a iluminarse.
+
+Las estrellas regresaron y el portal desapareció.
+
+Lucely despertó junto a Adrián en una colina.
+
+—¿Lo conseguimos? —preguntó ella.
+
+—Sí. Lo conseguimos.
+
+La marca azul había desaparecido de su mano.
+
+Lucely observó el horizonte y sonrió.
+
+—Ahora quiero vivir una vida normal.
+
+Adrián tomó su mano.
+
+Ambos caminaron hacia el pueblo mientras el sol aparecía entre las montañas.
+
+Pero aquella noche, una estrella lejana comenzó a brillar de manera extraña.
+
+Una voz susurró:
+
+—Lucely...
+
+FIN... ¿O TAL VEZ NO?`
+}
+];
+
+let current = Math.min(
+ Number(localStorage.getItem("lucelyChapter") || 0),
+ chapters.length - 1
+);
+
+function renderList(){
+ document.getElementById("chapterList").innerHTML =
+ chapters.map((c,i)=>
+ `<button onclick="openChapter(${i})">
+ 📖 Capítulo ${i+1}: ${c.title}
+ </button>`
+ ).join("");
+}
+
+function openChapter(i){
+ current=Math.max(0,Math.min(i,chapters.length-1));
+ localStorage.setItem("lucelyChapter",current);
+
+ document.getElementById("reader").innerHTML =
+ `<h2>Capítulo ${current+1}: ${chapters[current].title}</h2>
+ <p>${chapters[current].text.replace(/\n/g,"<br><br>")}</p>`;
+
+ document.getElementById("progress").textContent =
+ `Capítulo ${current+1} de ${chapters.length}`;
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===chapters.length-1;
+}
+
+function changeChapter(direction){
+ openChapter(current+direction);
+}
+
+renderList();
+openChapter(current);
+</script>
+</body>
+</html>
