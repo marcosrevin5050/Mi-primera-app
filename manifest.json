@@ -1,0 +1,12 @@
+
+{
+  "name": "Lucely - La chica que escuchaba las estrellas",
+  "short_name": "Lucely",
+  "description": "Una historia de misterio, amor y fantasía",
+  "start_url": "/Mi-primera-app/",
+  "scope": "/Mi-primera-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020"
+}
