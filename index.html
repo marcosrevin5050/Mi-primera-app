@@ -478,6 +478,13 @@ function changeChapter(direction){
 
 renderList();
 openChapter(current);
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Mi-primera-app/service-worker.js")
+      .then(() => console.log("Lucely está lista para funcionar sin conexión"))
+      .catch(error => console.log("Error del Service Worker:", error));
+  });
+}
 </script>
 </body>
 </html>
